@@ -4,6 +4,8 @@ import { Geist } from "next/font/google";
 import { cn } from "@/lib/utils";
 import AppProvider from "./components/AppProvider";
 import { Toaster } from "sonner";
+import SearchInput from "./components/post/SearchInput";
+import { POST } from "./constants/post.constant";
 
 const geist = Geist({ subsets: ["latin"], variable: "--font-sans" });
 
@@ -21,7 +23,11 @@ export default function RootLayout({
     <html lang="en" className={cn("font-sans", geist.variable)}>
       <body>
         <AppProvider>
-          <div className="max-w-3/4 mx-auto py-5">{children}</div>
+          <div className="max-w-3/4 mx-auto py-5">
+            <h1 className="text-3xl text-center font-semibold">{POST.title}</h1>
+            <SearchInput />
+            {children}
+          </div>
         </AppProvider>
         <Toaster position="top-right" richColors />
       </body>
